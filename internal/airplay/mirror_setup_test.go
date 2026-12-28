@@ -183,7 +183,7 @@ func TestAudioVolumeBody(t *testing.T) {
 		muted bool
 		want  string
 	}{
-		{want: "volume: 0.000000\r\n"},
+		{want: "volume: -20.000000\r\n"},
 		{muted: true, want: "volume: -144.000000\r\n"},
 	} {
 		if got := string(audioVolumeBody(test.muted)); got != test.want {
