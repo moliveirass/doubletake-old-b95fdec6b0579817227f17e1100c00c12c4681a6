@@ -135,24 +135,23 @@ type MirrorSession struct {
 }
 
 
-// ** 
-//func selectAudioSecurityMode(encrypted bool) audioSecurityMode {
-//	if encrypted {
-//		return audioSecurityChaCha
-//	}
-//	return audioSecurityLegacyAES
-//}
-
-
-// ***  forçando o áudio a usar o modo legado (sem ChaCha20)
-// ** FUNC
-// *
-func selectAudioSecurityMode(modern bool) audioSecurityMode {
-	if modern {
+func selectAudioSecurityMode(encrypted bool) audioSecurityMode {
+	if encrypted {
 		return audioSecurityChaCha
 	}
 	return audioSecurityLegacyAES
 }
+
+
+//// ***  forçando o áudio a usar o modo legado (sem ChaCha20)
+//// ** FUNC
+//// *
+//func selectAudioSecurityMode(modern bool) audioSecurityMode {
+//	if modern {
+//		return audioSecurityChaCha
+//	}
+//	return audioSecurityLegacyAES
+//}
 
 func sourceVersionForSession(modern bool) string {
 	if modern {
@@ -360,10 +359,11 @@ func (c *AirPlayClient) setupMirrorSession(ctx context.Context, cfg StreamConfig
 	// a separate URI with its own streamConnectionID.
 	audioURI := fmt.Sprintf("rtsp://%s:%d/%d", c.host, c.port, audioStreamConnectionID)
 	
-	//audioMode := selectAudioSecurityMode(c.encrypted)
+	// ** modo original
+	audioMode := selectAudioSecurityMode(c.encrypted)
 	
 	// **  forçando o áudio a usar o modo legado (sem ChaCha20)
-	audioMode := selectAudioSecurityMode(modernSession)
+	//audioMode := selectAudioSecurityMode(modernSession)
 	
 	
 	

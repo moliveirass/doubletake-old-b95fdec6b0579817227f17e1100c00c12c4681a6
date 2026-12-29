@@ -54,7 +54,14 @@ func useAudioFEC(modernEncrypted bool) bool {
 }
 
 func defaultAudioChaChaNonceMode() audioChaChaNonceMode {
-	return audioChaChaNonceCounter
+	//// ** modo original
+	//return audioChaChaNonceCounter
+	
+	// ** Testar
+	return audioChaChaNonceSeq
+	
+	//// ** Testar
+	//return audioChaChaNonceRTP
 }
 
 func defaultAudioChaChaAADMode() audioChaChaAADMode {
